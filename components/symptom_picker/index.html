@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+:root { --teal:#1b998b; --navy:#0b3c5d; --line:#cfe0ec; --soft:#f4fbff; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: transparent; font-family: 'Cairo','Segoe UI',Tahoma,sans-serif; color: #1d2b36; font-size: 17px; }
+body.en { direction: ltr; }
+.en2 { display: block; direction: ltr; text-align: right; unicode-bidi: plaintext; font-size: .78em; font-weight: 600; color: #607d8b; line-height: 1.25; }
+.sec-h .en2 { display: inline; margin-right: 10px; text-align: left; font-size: .75em; }
+.it.on .en2 { color: #2f6f68; }
+.ql .en2 { margin-top: 1px; }
+button { font-family: inherit; cursor: pointer; }
+#top { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 4px 0 8px; }
+.ctl { display: flex; align-items: center; gap: 6px; }
+.ctl .lbl { font-weight: 800; color: var(--navy); }
+.stp { width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1; touch-action: manipulation; user-select: none; }
+.stp:active { background: #dff5f1; }
+.num { width: 76px; height: 46px; border: 1px solid var(--line); border-radius: 12px; text-align: center; font: 700 20px 'Cairo',sans-serif; color: var(--navy); background: #fff; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.seg button { border: 0; background: transparent; padding: 0 14px; height: 46px; font-size: 16px; font-weight: 700; color: #455a64; }
+.seg button.on { background: var(--teal); color: #fff; }
+.grow { flex: 1; }
+.link { border: 0; background: transparent; color: #b71c1c; font-weight: 700; font-size: 15px; padding: 8px; }
+.hint { width: 100%; color: #607d8b; font-size: 13.5px; margin: 0; }
+.sec-h { display: flex; align-items: center; gap: 8px; font-size: 1.12rem; font-weight: 800; color: var(--navy); margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 2px solid var(--line); }
+.sec-h b { background: var(--teal); color: #fff; border-radius: 999px; padding: 0 10px; font-size: .88rem; min-width: 24px; text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 6px; }
+.it { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+      font-size: 1.06rem; line-height: 1.35; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.it .bx { flex: none; width: 24px; height: 24px; border: 2px solid #90a4ae; border-radius: 7px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; color: #fff; }
+.it.on { background: #dff5f1; border-color: var(--teal); font-weight: 700; }
+.it.on .bx { background: var(--teal); border-color: var(--teal); }
+.it.on .bx::after, .it.auto .bx::after { content: '✓'; }
+.it.auto { background: #f1fbf9; border: 1px dashed var(--teal); }
+.it.auto .bx { border-color: var(--teal); color: var(--teal); }
+.it .tag { margin-inline-start: auto; font-size: .72rem; color: var(--teal); font-weight: 700; white-space: nowrap; }
+.it:focus-visible { outline: 3px solid #1f5fa8; }
+body.dragging .it { cursor: grabbing; }
+.fu { grid-column: 1 / -1; background: var(--soft); border: 1px solid var(--line); border-inline-start: 5px solid var(--teal); border-radius: 12px; padding: 8px 12px; }
+.fu-h { font-size: .82rem; font-weight: 800; color: var(--teal); margin-bottom: 4px; }
+.q { margin: 6px 0 8px; }
+.ql { font-weight: 700; margin-bottom: 4px; font-size: 1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 40px; padding: 4px 14px; border-radius: 999px; border: 1px solid #9fc2d8; background: #fff; font-size: .98rem; color: #1d2b36; touch-action: manipulation; }
+.chip.on { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 700; }
+.q input[type=text] { width: 100%; max-width: 420px; height: 42px; border: 1px solid #9fc2d8; border-radius: 10px; padding: 0 10px; font: 600 1rem 'Cairo',sans-serif; }
+@media (max-width: 520px) { html, body { font-size: 16px; } .grid { grid-template-columns: 1fr; } .stp { width: 44px; } }
+</style>
+</head>
+<body>
+<div id="top">
+  <div class="ctl"><span class="lbl" id="t-age"></span>
+    <button class="stp" data-t="age" data-d="1" aria-label="+">+</button><input class="num" id="age" type="number" inputmode="numeric" min="0" max="120" placeholder="—"><button class="stp" data-t="age" data-d="-1" aria-label="−">−</button>
+    <div class="seg" id="ageu"><button data-u="y"></button><button data-u="m"></button></div></div>
+  <div class="ctl"><span class="lbl" id="t-days"></span>
+    <button class="stp" data-t="days" data-d="1" aria-label="+">+</button><input class="num" id="days" type="number" inputmode="numeric" min="0" max="90" placeholder="—"><button class="stp" data-t="days" data-d="-1" aria-label="−">−</button></div>
+  <div class="grow"></div>
+  <div class="seg" id="lang" role="group" aria-label="لغة الأعراض / Symptom language"><button data-l="both">عربي + English</button><button data-l="ar">عربي</button><button data-l="en">English</button></div>
+  <button class="link" id="clear"></button>
+  <p class="hint" id="hint"></p>
+</div>
+<div id="secs"></div>
+<script>
+"use strict";
+const T = {
+  ar: { age: "العمر", days: "مدة الحمى (أيام)", y: "سنة", m: "شهر", clear: "مسح الكل", fu: "أسئلة المتابعة للتشخيص التفريقي", auto: "من الأسئلة",
+        hint: "اضغط للاختيار — اضغط واسحب فوق عدة أعراض لتحديدها دفعة واحدة (على اللمس: اضغط مطوّلاً ثم اسحب)" },
+  en: { age: "Age", days: "Fever duration (days)", y: "years", m: "months", clear: "Clear all", fu: "Follow-up questions (differential diagnosis)", auto: "from questions",
+        hint: "Tap to select — press and drag across several symptoms to select them at once (touch: long-press, then drag)" }
+};
+const YNO = [["y", "نعم", "Yes"], ["n", "لا", "No"], ["u", "لا أعرف", "Don't know"]];
+const MAX = { age: 120, days: 90 };
+/* وضع اللغة: both = عربي + English معاً، ar = عربي فقط، en = English فقط. واجهة التحكم تتبع العربية إلا في وضع English. */
+const U = () => (lang === "en" ? "en" : "ar");
+const pt = (ar, en) => (lang === "ar" ? ar : lang === "en" ? en : ar + " · " + en);
+const bi = (o) => { const s = el("span", ""); if (lang === "both") { s.appendChild(document.createTextNode(o.ar)); s.appendChild(el("small", "en2", o.en)); } else s.textContent = lang === "en" ? o.en : o.ar; return s; };
+let SPEC = { sections: [], fu: {} }, sig = null, lang = "ar";
+let sel = new Set(), fu = {}, age = null, ageu = "y", days = null;
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/* ---------- بروتوكول مكوّنات Streamlit (بلا مكتبات) ---------- */
+const post = (type, data) => window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type }, data), "*");
+const setHeight = () => post("streamlit:setFrameHeight", { height: Math.ceil(document.documentElement.scrollHeight) + 6 });
+let sendT = null;
+function schedule() { clearTimeout(sendT); sendT = setTimeout(sendNow, 350); }
+function sendNow() {
+  const keep = {}; sel.forEach(k => { if (fu[k] && Object.keys(fu[k]).length) keep[k] = fu[k]; });
+  post("streamlit:setComponentValue", { dataType: "json", value: { sel: [...sel].sort(), age, ageu, days, fu: keep, lang } });
+}
+window.addEventListener("message", ev => {
+  const d = ev.data; if (!d || d.type !== "streamlit:render") return;
+  const a = d.args || {};
+  if (a.sig !== sig) {                       // حالة جديدة: نقرأ القيم الابتدائية مرة واحدة فقط
+    sig = a.sig; SPEC = a.spec || SPEC; lang = a.lang || "ar";
+    const i = a.initial || {};
+    sel = new Set(i.sel || []); fu = i.fu || {}; age = i.age ?? null; ageu = i.ageu || "y"; days = i.days ?? null;
+    build();
+  }
+});
+new ResizeObserver(setHeight).observe(document.body);
+post("streamlit:componentReady", { apiVersion: 1 });
+
+/* ---------- المنطق ---------- */
+function autoSet() {                          // نفس منطق followups.derive في بايثون
+  const out = new Set();
+  sel.forEach(k => (SPEC.fu[k] || []).forEach(q => {
+    const a = (fu[k] || {})[q.id]; if (a == null || a === "") return;
+    if (q.t === "yn" && a === "y") (q.sets || []).forEach(x => out.add(x));
+    else if (q.t === "ch" && q.o[+a]) (q.o[+a].sets || []).forEach(x => out.add(x));
+  }));
+  sel.forEach(k => out.delete(k));
+  return out;
+}
+function refresh() {
+  const auto = autoSet();
+  document.querySelectorAll(".it").forEach(r => {
+    const k = r.dataset.k, on = sel.has(k), au = !on && auto.has(k);
+    r.classList.toggle("on", on); r.classList.toggle("auto", au); r.setAttribute("aria-checked", on || au);
+    const tag = r.querySelector(".tag");
+    if (au && !tag) r.appendChild(el("span", "tag", T[U()].auto)); else if (!au && tag) tag.remove();
+  });
+  document.querySelectorAll(".sec").forEach(s => {
+    const n = s.querySelectorAll(".it.on, .it.auto").length, b = s.querySelector(".sec-h b");
+    b.textContent = n; b.style.display = n ? "" : "none";
+  });
+}
+function toggleTo(k, on) {
+  if (on) sel.add(k); else sel.delete(k);
+  refresh();
+}
+function chip(parent, text, on, fn) { const b = el("button", "chip" + (on ? " on" : ""), text); b.type = "button"; b.addEventListener("click", fn); parent.appendChild(b); }
+function setAns(k, qid, v) { fu[k] = fu[k] || {}; if (v == null || v === "") delete fu[k][qid]; else fu[k][qid] = v; }
+function makePanel(k) {
+  const qs = SPEC.fu[k] || []; if (!qs.length) return null;
+  const p = el("div", "fu"); p.dataset.for = k; p.appendChild(el("div", "fu-h", T[U()].fu));
+  qs.forEach(q => {
+    const box = el("div", "q"), row = el("div", "chips"), cur = (fu[k] || {})[q.id];
+    const ql = el("div", "ql"); ql.appendChild(bi(q)); box.appendChild(ql);
+    if (q.t === "yn") YNO.forEach(([v, ar, en]) => chip(row, pt(ar, en), cur === v, () => { setAns(k, q.id, cur === v ? null : v); repanel(k); refresh(); schedule(); }));
+    else if (q.t === "ch") q.o.forEach((o, i) => chip(row, pt(o.ar, o.en), String(cur) === String(i), () => { setAns(k, q.id, String(cur) === String(i) ? null : i); repanel(k); refresh(); schedule(); }));
+    else { const inp = el("input"); inp.type = "text"; inp.maxLength = 80; inp.value = cur || ""; inp.addEventListener("input", () => { setAns(k, q.id, inp.value.trim()); schedule(); }); row.appendChild(inp); }
+    box.appendChild(row); p.appendChild(box);
+  });
+  return p;
+}
+function repanel(k) {
+  const old = document.querySelector('.fu[data-for="' + k + '"]'), row = document.querySelector('.it[data-k="' + k + '"]');
+  const np = sel.has(k) ? makePanel(k) : null;
+  if (old) old.remove();
+  if (np && row) row.after(np);
+}
+function syncPanels() { document.querySelectorAll(".it").forEach(r => { const k = r.dataset.k, has = !!document.querySelector('.fu[data-for="' + k + '"]'); if (sel.has(k) !== has) repanel(k); }); }
+
+/* ---------- البناء ---------- */
+function build() {
+  document.body.classList.toggle("en", lang === "en");
+  document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+  const tu = T[U()];
+  $("#t-age").textContent = tu.age; $("#t-days").textContent = tu.days; $("#clear").textContent = tu.clear; $("#hint").textContent = tu.hint;
+  document.querySelectorAll("#ageu button").forEach(b => { b.textContent = tu[b.dataset.u]; b.classList.toggle("on", b.dataset.u === ageu); });
+  document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  $("#age").value = age ?? ""; $("#days").value = days ?? "";
+  const root = $("#secs"); root.innerHTML = "";
+  SPEC.sections.forEach(s => {
+    const sec = el("div", "sec"), h = el("div", "sec-h"); h.appendChild(bi(s)); h.appendChild(el("b", "", "0")); sec.appendChild(h);
+    const g = el("div", "grid");
+    s.items.forEach(it => {
+      const r = el("div", "it"); r.dataset.k = it.k; r.setAttribute("role", "checkbox"); r.tabIndex = 0;
+      r.appendChild(el("span", "bx")); const lb = el("span", "lb"); lb.appendChild(bi(it)); r.appendChild(lb); g.appendChild(r);
+    });
+    sec.appendChild(g); root.appendChild(sec);
+  });
+  refresh(); syncPanels(); setHeight();
+}
+
+/* ---------- العدّادات (ضغطة مطوّلة تُسرّع) ---------- */
+function stepVal(t, d) {
+  const cur = t === "age" ? age : days, v = Math.max(0, Math.min(MAX[t], (cur == null ? 0 : cur) + d));
+  if (t === "age") age = v; else days = v;
+  $("#" + t).value = v; schedule();
+}
+document.querySelectorAll(".stp").forEach(b => {
+  let to, iv, n = 0; const stop = () => { clearTimeout(to); clearInterval(iv); };
+  b.addEventListener("pointerdown", e => { e.preventDefault(); const t = b.dataset.t, d = +b.dataset.d; n = 0; stepVal(t, d);
+    to = setTimeout(() => { iv = setInterval(() => { n++; stepVal(t, d * (n > 12 ? 5 : 1)); }, 80); }, 380); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stop));
+});
+["age", "days"].forEach(t => $("#" + t).addEventListener("input", e => {
+  const s = e.target.value.trim(); const v = s === "" ? null : Math.max(0, Math.min(MAX[t], parseInt(s, 10) || 0));
+  if (t === "age") age = v; else days = v; schedule();
+}));
+document.querySelectorAll("#ageu button").forEach(b => b.addEventListener("click", () => { ageu = b.dataset.u; build(); schedule(); }));
+document.querySelectorAll("#lang button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; build(); schedule(); }));
+$("#clear").addEventListener("click", () => { sel = new Set(); fu = {}; build(); schedule(); });
+
+/* ---------- الاختيار بالنقر والسحب ---------- */
+let drag = null;
+const secs = $("#secs");
+function endDrag() { if (!drag) return; clearTimeout(drag.timer); const was = drag; drag = null; document.body.classList.remove("dragging"); if (was.changed) { syncPanels(); schedule(); } }
+function applyDrag(k) { if (sel.has(k) !== drag.mode) { toggleTo(k, drag.mode); drag.changed = true; } }
+function activate() { drag.active = true; document.body.classList.add("dragging"); applyDrag(drag.k); }
+secs.addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  const r = e.target.closest(".it"); if (!r) return;
+  const k = r.dataset.k;
+  drag = { k, mode: r.classList.contains("auto") ? true : !sel.has(k), active: false, changed: false, x: e.clientX, y: e.clientY, touch: e.pointerType !== "mouse", last: k };
+  if (!drag.touch) { e.preventDefault(); activate(); } else drag.timer = setTimeout(() => { if (drag) activate(); }, 330);
+});
+secs.addEventListener("pointermove", e => {
+  if (!drag) return;
+  if (!drag.active) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 10) { clearTimeout(drag.timer); if (drag.touch) drag = null; } return; }
+  const r = (document.elementFromPoint(e.clientX, e.clientY) || document.body).closest(".it");
+  if (r && r.dataset.k !== drag.last) { drag.last = r.dataset.k; applyDrag(r.dataset.k); }
+});
+secs.addEventListener("pointerup", () => {
+  if (!drag) return;
+  if (!drag.active && drag.touch) activate();      // نقرة سريعة على اللمس = تبديل عرض واحد
+  endDrag();
+});
+secs.addEventListener("pointercancel", endDrag);
+secs.addEventListener("pointerleave", () => { if (drag && drag.active) endDrag(); });
+window.addEventListener("blur", endDrag);
+secs.addEventListener("touchmove", e => { if (drag && drag.active) e.preventDefault(); }, { passive: false });
+secs.addEventListener("contextmenu", e => { if (drag) e.preventDefault(); });
+secs.addEventListener("keydown", e => {
+  if (e.key !== " " && e.key !== "Enter") return; const r = e.target.closest(".it"); if (!r) return; e.preventDefault();
+  toggleTo(r.dataset.k, !sel.has(r.dataset.k)); syncPanels(); schedule();
+});
+</script>
+</body>
+</html>
